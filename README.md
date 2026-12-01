@@ -81,6 +81,13 @@ npm run build
 npm run preview
 ```
 
+### Публикация на GitHub Pages
+
+Workflow автоматически собирает и публикует сайт при каждом push в ветку `main`.
+В репозитории GitHub откройте **Settings → Pages** и выберите **GitHub Actions** в разделе **Build and deployment**.
+
+Адрес сайта: <https://djarchd.github.io/BeautyStudio-clean/>.
+
 ### Проверка кода
 
 ```bash
