@@ -3,6 +3,7 @@
    ========================================================================== */
 
 import type { App } from '../main';
+import { getAppRoutePath } from '../utils/basePath';
 
 declare global {
   interface Window {
@@ -176,6 +177,6 @@ export function initAboutPage(): void {
   }
 }
 
-if (window.location.pathname === '/about') {
+if (getAppRoutePath() === '/about') {
   document.addEventListener('DOMContentLoaded', initAboutPage);
 }

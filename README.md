@@ -85,6 +85,7 @@ npm run preview
 
 Workflow автоматически собирает и публикует сайт при каждом push в ветку `main`.
 В репозитории GitHub откройте **Settings → Pages** и выберите **GitHub Actions** в разделе **Build and deployment**.
+Для прямых ссылок на страницы workflow также создаёт `404.html` fallback, нужный SPA на GitHub Pages.
 
 Адрес сайта: <https://djarchd.github.io/BeautyStudio-clean/>.
 

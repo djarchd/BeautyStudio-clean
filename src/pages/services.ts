@@ -4,6 +4,7 @@
    ========================================================================== */
 
 import type { App } from '../main';
+import { getAppRoutePath, withBasePath } from '../utils/basePath';
 
 // App instance is available on window.app after bootstrap
 declare global {
@@ -53,7 +54,8 @@ const SERVICES: Service[] = [
     id: 'face-2',
     category: 'face',
     title: 'Очищення та відновлення',
-    description: 'Делікатне очищення, за потреби — ультразвукова чи ручна техніка, та заспокійлива маска.',
+    description:
+      'Делікатне очищення, за потреби — ультразвукова чи ручна техніка, та заспокійлива маска.',
     duration: 90,
     price: 2900,
     popular: true,
@@ -62,7 +64,8 @@ const SERVICES: Service[] = [
     id: 'face-3',
     category: 'face',
     title: 'Делікатний пілінг',
-    description: 'Оновлювальний догляд для більш рівного тону та гладкості шкіри. Метод обираємо індивідуально.',
+    description:
+      'Оновлювальний догляд для більш рівного тону та гладкості шкіри. Метод обираємо індивідуально.',
     duration: 60,
     price: 3400,
   },
@@ -70,7 +73,8 @@ const SERVICES: Service[] = [
     id: 'face-4',
     category: 'face',
     title: 'Апаратний догляд для обличчя',
-    description: 'Комфортна процедура з мікрострумами та RF для тих, хто хоче додати догляду нових відчуттів.',
+    description:
+      'Комфортна процедура з мікрострумами та RF для тих, хто хоче додати догляду нових відчуттів.',
     duration: 75,
     price: 3900,
   },
@@ -78,7 +82,8 @@ const SERVICES: Service[] = [
     id: 'face-5',
     category: 'face',
     title: 'Інтенсивне зволоження',
-    description: 'Ін’єкційна процедура з гіалуроновою кислотою. Проводиться після індивідуальної консультації.',
+    description:
+      'Ін’єкційна процедура з гіалуроновою кислотою. Проводиться після індивідуальної консультації.',
     duration: 60,
     price: 4800,
   },
@@ -86,7 +91,8 @@ const SERVICES: Service[] = [
     id: 'face-6',
     category: 'face',
     title: 'PRP-догляд для обличчя',
-    description: 'Процедура з використанням плазми крові. Показання та можливість проведення визначає фахівець.',
+    description:
+      'Процедура з використанням плазми крові. Показання та можливість проведення визначає фахівець.',
     duration: 90,
     price: 6000,
   },
@@ -120,7 +126,8 @@ const SERVICES: Service[] = [
     id: 'body-4',
     category: 'body',
     title: 'RF-догляд для тіла',
-    description: 'Апаратний догляд із контрольованим тепловим впливом — комфортно та з увагою до ваших відчуттів.',
+    description:
+      'Апаратний догляд із контрольованим тепловим впливом — комфортно та з увагою до ваших відчуттів.',
     duration: 60,
     price: 3000,
   },
@@ -128,7 +135,8 @@ const SERVICES: Service[] = [
     id: 'body-5',
     category: 'body',
     title: 'Ритуал для тіла',
-    description: 'М’яке скрабування, живильна олія та обгортання — неспішний догляд від голови до п’ят.',
+    description:
+      'М’яке скрабування, живильна олія та обгортання — неспішний догляд від голови до п’ят.',
     duration: 90,
     price: 3400,
   },
@@ -138,7 +146,8 @@ const SERVICES: Service[] = [
     id: 'massage-1',
     category: 'massage',
     title: 'Розслаблювальний масаж',
-    description: 'Плавні масажні рухи та спокійний ритм, щоб перемкнутися з буденних справ на відпочинок.',
+    description:
+      'Плавні масажні рухи та спокійний ритм, щоб перемкнутися з буденних справ на відпочинок.',
     duration: 60,
     price: 1800,
   },
@@ -179,7 +188,8 @@ const SERVICES: Service[] = [
     id: 'massage-6',
     category: 'massage',
     title: 'Ритуал «Тиша»',
-    description: 'Тривалий розслаблювальний масаж, теплі олії та спокійна музика — час без поспіху.',
+    description:
+      'Тривалий розслаблювальний масаж, теплі олії та спокійна музика — час без поспіху.',
     duration: 180,
     price: 10000,
   },
@@ -463,7 +473,7 @@ function bindTabClicks(): void {
 function bindBookButtons(): void {
   servicesGrid?.querySelectorAll('[data-book-service]').forEach(btn => {
     btn.addEventListener('click', () => {
-      window.location.assign('/contact#booking');
+      window.location.assign(withBasePath('/contact#booking'));
     });
   });
 }
@@ -586,6 +596,6 @@ export function initServicesPage(): void {
 }
 
 // Auto-init if this is the services page
-if (window.location.pathname === '/services') {
+if (getAppRoutePath() === '/services') {
   document.addEventListener('DOMContentLoaded', initServicesPage);
 }

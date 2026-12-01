@@ -4,6 +4,7 @@
    ========================================================================== */
 
 import './styles/main.css';
+import { applyBasePath, getAppRoutePath } from './utils/basePath';
 
 // ============================================================================
 // Types
@@ -206,10 +207,14 @@ class Header {
   }
 
   private updateActiveLink(): void {
-    const currentPath = window.location.pathname;
+    const currentPath = getAppRoutePath();
     $$('[data-nav-link]').forEach(link => {
       const href = link.getAttribute('href') ?? '';
-      const isCurrent = href === currentPath || (href !== '/' && currentPath.startsWith(href));
+      const hrefPath = href.startsWith('/')
+        ? getAppRoutePath(new URL(href, window.location.origin).pathname)
+        : href;
+      const isCurrent =
+        hrefPath === currentPath || (hrefPath !== '/' && currentPath.startsWith(hrefPath));
       link.toggleAttribute('aria-current', isCurrent);
       if (isCurrent) link.setAttribute('aria-current', 'page');
     });
@@ -635,7 +640,9 @@ class App {
 
 async function loadPageModule(path: string): Promise<void> {
   try {
-    switch (path) {
+    const routePath = getAppRoutePath(path);
+
+    switch (routePath) {
       case '/':
       case '/index.html': {
         const mod = await import('./pages/home');
@@ -675,8 +682,9 @@ async function loadPageModule(path: string): Promise<void> {
         break;
       }
       default:
-        console.warn(`No page module for path: ${path}`);
+        console.warn(`No page module for path: ${routePath}`);
     }
+    applyBasePath();
   } catch (error) {
     console.error(`Failed to load page module for ${path}:`, error);
   }
@@ -691,11 +699,11 @@ async function bootstrap(): Promise<void> {
   window.app = appInstance;
 
   // Load page module for current route
-  await loadPageModule(window.location.pathname);
+  await loadPageModule(getAppRoutePath());
 
   // Handle navigation (for SPA-like behavior if needed)
   window.addEventListener('popstate', async () => {
-    await loadPageModule(window.location.pathname);
+    await loadPageModule(getAppRoutePath());
   });
 }
 

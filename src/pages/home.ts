@@ -4,6 +4,7 @@
    ========================================================================== */
 
 import type { App } from '../main';
+import { getAppRoutePath } from '../utils/basePath';
 
 // App instance is available on window.app after bootstrap
 declare global {
@@ -331,6 +332,6 @@ export function initHomePage(): void {
 }
 
 // Auto-init if this is the home page
-if (window.location.pathname === '/' || window.location.pathname === '/index.html') {
+if (getAppRoutePath() === '/' || getAppRoutePath() === '/index.html') {
   document.addEventListener('DOMContentLoaded', initHomePage);
 }

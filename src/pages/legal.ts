@@ -3,6 +3,7 @@
    ========================================================================== */
 
 import type { App } from '../main';
+import { getAppRoutePath } from '../utils/basePath';
 
 declare global {
   interface Window {
@@ -182,10 +183,11 @@ function renderLegalPage(legalDocument: LegalDocument): HTMLElement {
 }
 
 export function initLegalPage(): void {
-  const page = LEGAL_DOCUMENTS.find(item => item.path === window.location.pathname);
+  const routePath = getAppRoutePath();
+  const page = LEGAL_DOCUMENTS.find(item => item.path === routePath);
 
   if (!page) {
-    console.error(`No legal page content for path: ${window.location.pathname}`);
+    console.error(`No legal page content for path: ${routePath}`);
     return;
   }
 

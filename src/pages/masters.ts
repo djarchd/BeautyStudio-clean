@@ -7,6 +7,8 @@
 // Types & Data
 // ============================================================================
 
+import { getAppRoutePath, withBasePath } from '../utils/basePath';
+
 type MasterCategory = 'face' | 'body' | 'massage' | 'nails' | 'all';
 
 interface Master {
@@ -478,7 +480,7 @@ function bindCardActions(): void {
       const masterId = (btn as HTMLElement).getAttribute('data-book-master');
       const master = MASTERS.find(m => m.id === masterId);
       if (master) {
-        window.location.assign('/contact#booking');
+        window.location.assign(withBasePath('/contact#booking'));
       }
     });
   });
@@ -513,7 +515,7 @@ function bindCTAButtons(): void {
   const openBookingBtn = document.querySelector('[data-open-booking]');
   if (openBookingBtn) {
     openBookingBtn.addEventListener('click', () => {
-      window.location.assign('/contact#booking');
+      window.location.assign(withBasePath('/contact#booking'));
     });
   }
 }
@@ -561,9 +563,9 @@ export function initMastersPage(): void {
 }
 
 // Auto-init if this is the masters page
-if (window.location.pathname === '/masters') {
+if (getAppRoutePath() === '/masters') {
   document.addEventListener('DOMContentLoaded', initMastersPage);
 }
 
-export { MASTERS, MASTER_CATEGORIES };
+export { MASTER_CATEGORIES, MASTERS };
 export type { Master, MasterCategory };
