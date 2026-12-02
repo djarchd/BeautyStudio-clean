@@ -229,7 +229,7 @@ function createCategoryTabs(activeKey: MasterCategory): string {
   `;
 }
 
-function createMasterCard(master: Master, index: number): string {
+function createMasterCard(master: Master): string {
   const popularBadge = master.popular
     ? '<span class="master-popular-badge" aria-label="Вибір клієнтів">Вибір клієнтів</span>'
     : '';
@@ -239,10 +239,9 @@ function createMasterCard(master: Master, index: number): string {
     .join('');
 
   return `
-    <article class="master-card scroll-reveal"
+    <article class="master-card"
              data-master-id="${master.id}"
-             data-category="${master.category}"
-             style="animation-delay: ${index * 60}ms;">
+             data-category="${master.category}">
       ${popularBadge}
       <div class="master-photo" aria-hidden="true">
         <img src="${withBasePath(master.photo)}" alt="" loading="lazy" width="400" height="500">
@@ -350,12 +349,7 @@ export function renderMastersPage(): HTMLElement {
           aria-label="Майстри категорії"
         >
           ${filterMasters(currentCategory)
-            .map((m, i) =>
-              createMasterCard(m, i).replace(
-                'animation-delay: 0ms;',
-                'animation-delay: ' + i * 60 + 'ms;'
-              )
-            )
+            .map(m => createMasterCard(m))
             .join('')}
         </div>
       </div>
@@ -416,12 +410,7 @@ function renderMasters(category: MasterCategory): void {
         mastersGrid!.innerHTML = createEmptyState(category);
       } else {
         mastersGrid!.innerHTML = filtered
-          .map((m, i) =>
-            createMasterCard(m, i).replace(
-              'animation-delay: 0ms;',
-              'animation-delay: ' + i * 60 + 'ms;'
-            )
-          )
+          .map(m => createMasterCard(m))
           .join('');
       }
 

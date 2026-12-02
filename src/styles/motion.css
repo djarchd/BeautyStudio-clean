@@ -99,8 +99,8 @@
 /* Reveal (for text lines, images) */
 @keyframes reveal-up {
   from {
-    transform: translateY(100%);
-    opacity: 0;
+    transform: translateY(1rem);
+    opacity: 0.9;
   }
   to {
     transform: translateY(0);
@@ -479,53 +479,33 @@
 /* Fallback for browsers without scroll-driven animations */
 @media (prefers-reduced-motion: no-preference) {
   .scroll-reveal,
-  .scroll-reveal-slow {
-    opacity: 0;
-    transform: translateY(2rem);
-    transition:
-      opacity var(--duration-slower) var(--ease-out),
-      transform var(--duration-slower) var(--ease-out);
+  .scroll-reveal-slow,
+  .scroll-reveal-left,
+  .scroll-reveal-right,
+  .scroll-reveal-up {
+    opacity: 1;
+    transform: translateY(0);
   }
 
   .scroll-reveal.is-visible,
-  .scroll-reveal-slow.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Directional reveal variants */
-  .scroll-reveal-left {
-    transform: translateX(-2rem);
-  }
-  .scroll-reveal-left.is-visible {
-    transform: translateX(0);
-  }
-
-  .scroll-reveal-right {
-    transform: translateX(2rem);
-  }
-  .scroll-reveal-right.is-visible {
-    transform: translateX(0);
-  }
-
-  .scroll-reveal-up {
-    transform: translateY(1.5rem) scale(0.98);
-  }
+  .scroll-reveal-slow.is-visible,
+  .scroll-reveal-left.is-visible,
+  .scroll-reveal-right.is-visible,
   .scroll-reveal-up.is-visible {
-    transform: translateY(0) scale(1);
+    animation: reveal-up var(--duration-slower) var(--ease-out) both;
   }
 
-  /* Stagger children reveal */
   .stagger-reveal > * {
-    opacity: 0;
-    transform: translateY(1.5rem);
-    transition:
-      opacity var(--duration-slow) var(--ease-out),
-      transform var(--duration-slow) var(--ease-out);
-  }
-  .stagger-reveal > *.is-visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
+  }
+
+  .scroll-reveal-up.is-visible {
+    animation-duration: var(--duration-slow);
+  }
+
+  .stagger-reveal > *.is-visible {
+    animation: reveal-up var(--duration-slow) var(--ease-out) both;
   }
 }
 

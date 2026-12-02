@@ -987,7 +987,11 @@
 
 @media (width >= 48rem) {
   .footer-grid {
-    grid-template-columns: 2fr repeat(3, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
   }
 }
 
@@ -998,8 +1002,17 @@
 
 @media (width >= 48rem) {
   .footer-brand {
-    grid-column: 1;
     max-width: none;
+  }
+}
+
+@media (width >= 64rem) {
+  .footer-grid {
+    grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr));
+  }
+
+  .footer-brand {
+    grid-column: 1;
   }
 }
 
@@ -1215,13 +1228,20 @@
   bottom: 0;
   z-index: 0;
   background: linear-gradient(
-    180deg,
-    rgb(26 24 22 / 0.55) 0%,
-    rgb(26 24 22 / 0.45) 15%,
-    rgb(26 24 22 / 0.35) 35%,
-    rgb(26 24 22 / 0.2) 55%,
-    transparent 75%,
-    transparent 100%
+      90deg,
+      rgb(26 24 22 / 0.82) 0%,
+      rgb(26 24 22 / 0.72) 36%,
+      rgb(26 24 22 / 0.4) 68%,
+      transparent 90%
+    ),
+    linear-gradient(
+      180deg,
+      rgb(26 24 22 / 0.55) 0%,
+      rgb(26 24 22 / 0.45) 15%,
+      rgb(26 24 22 / 0.35) 35%,
+      rgb(26 24 22 / 0.2) 55%,
+      transparent 75%,
+      transparent 100%
   );
   pointer-events: none;
 }
