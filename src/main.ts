@@ -700,6 +700,7 @@ async function bootstrap(): Promise<void> {
 
   // Load page module for current route
   await loadPageModule(getAppRoutePath());
+  document.getElementById('footer')?.removeAttribute('hidden');
 
   // Handle navigation (for SPA-like behavior if needed)
   window.addEventListener('popstate', async () => {
