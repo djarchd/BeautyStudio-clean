@@ -1434,7 +1434,7 @@
   font-weight: var(--weight-medium);
   letter-spacing: var(--tracking-overline);
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-stone-500);
   margin-bottom: var(--space-4);
 }
 
@@ -1464,7 +1464,7 @@
   color: var(--color-text-on-dark);
 }
 .section-header-dark .section-description {
-  color: var(--color-text-on-dark-muted);
+  color: var(--color-text-on-dark);
 }
 
 /* ==========================================================================
@@ -2499,7 +2499,7 @@
 
 .bg-dark .testimonial-role,
 .section.bg-dark .testimonial-role {
-  color: var(--color-text-on-dark-muted);
+  color: var(--color-text-on-dark);
 }
 
 .bg-dark .testimonial-avatar,

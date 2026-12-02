@@ -283,9 +283,9 @@ class Footer {
 
         <div class="footer-bottom">
           <p class="footer-copyright">© ${new Date().getFullYear()} BeautyStudio. Усі права захищені.</p>
-          <div class="footer-social" role="list" aria-label="Соціальні мережі">
+          <nav class="footer-social" aria-label="Соціальні мережі">
             ${socialLinks}
-          </div>
+          </nav>
           <button
             type="button"
             class="btn btn-ghost btn-sm back-to-top"

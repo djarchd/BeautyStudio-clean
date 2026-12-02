@@ -206,7 +206,7 @@ export function renderHomePage(): HTMLElement {
               <div class="card-padded">
                 <h3 class="service-title">${master.name}</h3>
                 <p class="service-description text-muted" style="font-size: var(--text-body-sm); margin-bottom: var(--space-3);">${master.role}</p>
-                <div class="overline text-accent">${master.exp}</div>
+                <div class="overline">${master.exp}</div>
               </div>
             </article>
           `
