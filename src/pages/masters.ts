@@ -245,7 +245,7 @@ function createMasterCard(master: Master, index: number): string {
              style="animation-delay: ${index * 60}ms;">
       ${popularBadge}
       <div class="master-photo" aria-hidden="true">
-        <img src="${master.photo}" alt="" loading="lazy" width="400" height="500">
+        <img src="${withBasePath(master.photo)}" alt="" loading="lazy" width="400" height="500">
         <div class="master-photo-overlay"></div>
       </div>
       <div class="master-content">
