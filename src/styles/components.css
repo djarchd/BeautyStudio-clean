@@ -1291,11 +1291,11 @@
   font-weight: var(--weight-light);
 }
 
-/* Description — light muted color for contrast */
+/* Description — light text for contrast over the hero image */
 .hero-description {
   font-size: var(--text-body-lg);
   line-height: var(--leading-loose);
-  color: var(--color-text-on-dark-muted);
+  color: var(--color-parchment-100);
   margin-bottom: var(--space-12);
   max-width: 36rem;
   text-shadow: 0 1px 4px rgb(13 12 12 / 0.4);
