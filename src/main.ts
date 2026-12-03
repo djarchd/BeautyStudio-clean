@@ -329,7 +329,7 @@ class MobileMenu {
       <nav class="flex-1" aria-label="Мобільна навігація">
         ${navLinks}
       </nav>
-      <div class="border-t border-dark pt-6 flex flex-col gap-4">
+      <div class="mobile-menu-actions flex flex-col gap-4">
         <a href="/contact#booking" class="btn btn-primary btn-on-dark w-full justify-center">
           Записатися на прийом
           <span class="btn-icon" aria-hidden="true">${renderIcon('arrowRight')}</span>

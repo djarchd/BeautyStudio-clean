@@ -757,6 +757,7 @@
 }
 
 .mobile-menu-link {
+  display: block;
   font-size: var(--text-heading-md);
   font-family: var(--font-display);
   color: var(--color-text-on-dark);
@@ -772,6 +773,19 @@
   outline: 2px solid var(--color-focus);
   outline-offset: -2px;
   border-radius: var(--radius-sm);
+}
+
+.mobile-menu-actions {
+  padding-top: var(--space-6);
+}
+
+.mobile-menu .btn-on-dark.btn-primary {
+  color: var(--color-text-on-dark);
+}
+
+.mobile-menu .btn-on-dark.btn-primary:hover,
+.mobile-menu .btn-on-dark.btn-primary:focus-visible {
+  color: var(--color-ink-900);
 }
 
 /* ==========================================================================
