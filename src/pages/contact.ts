@@ -168,7 +168,11 @@ export function initContactPage(): void {
   const searchParams = new URLSearchParams(window.location.search);
   const topicField = main.querySelector<HTMLSelectElement>('#contact-topic');
   const requestedTopic = searchParams.get('topic');
-  if (topicField && requestedTopic && [...topicField.options].some(option => option.value === requestedTopic)) {
+  if (
+    topicField &&
+    requestedTopic &&
+    [...topicField.options].some(option => option.value === requestedTopic)
+  ) {
     topicField.value = requestedTopic;
   }
 

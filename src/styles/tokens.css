@@ -52,7 +52,7 @@
 
   /* ===== Typography ===== */
   --font-display: "Fraunces", "Georgia", serif;
-  --font-ui: "IBMPlexSans", "system-ui", -apple-system, sans-serif;
+  --font-ui: "IBM Plex Sans", "system-ui", -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", monospace;
 
   /* Fluid type scale — clamp(min, preferred, max) */

@@ -32,14 +32,10 @@ export function renderHomePage(): HTMLElement {
 
       <div class="container hero-content">
         <span class="hero-badge">BeautyStudio · простір турботи</span>
-        <h1 id="hero-title" class="hero-title">
-          Простір,<br>
-          <span class="display-italic">де час</span><br>
-          сповільнюється
-        </h1>
+        <h1 id="hero-title" class="hero-title">Час для себе</h1>
         <p class="hero-description">
-          Догляд за обличчям і тілом, масаж та манікюр — у спокійному ритмі й
-          з увагою до ваших побажань. Оберіть свій ритуал і залиште щоденну метушню за дверима.
+          Догляд за обличчям і тілом, масаж та манікюр — уважно, спокійно,
+          у вашому ритмі.
         </p>
         <div class="hero-actions">
           <a href="/contact#booking" class="btn btn-primary btn-lg">
@@ -57,7 +53,7 @@ export function renderHomePage(): HTMLElement {
         <header class="section-header" style="max-width: 48rem; margin-inline: auto; text-align: center; margin-bottom: var(--space-16);">
           <span class="section-badge">Наш підхід</span>
           <h2 id="philosophy-title" class="section-title">
-            Краса починається<br>
+            Краса починається
             <span class="display-italic">з турботи</span>
           </h2>
           <p class="section-description">
@@ -67,8 +63,9 @@ export function renderHomePage(): HTMLElement {
           </p>
         </header>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 stagger-reveal" style="max-width: var(--container-max); margin-inline: auto;">
-          <article class="card card-padded card-interactive scroll-reveal">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 stagger-reveal home-approach-grid" style="max-width: var(--container-max); margin-inline: auto;">
+          <article class="scroll-reveal home-approach-card">
+            <span class="home-approach-index" aria-hidden="true">01</span>
             <div class="service-icon" aria-hidden="true">
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M12 6v6l4 2"></path></svg>
             </div>
@@ -76,7 +73,8 @@ export function renderHomePage(): HTMLElement {
             <p class="service-description">Без зайвої метушні: пояснимо кожен етап і залишимо простір для спокійного відпочинку.</p>
           </article>
 
-          <article class="card card-padded card-interactive scroll-reveal" style="animation-delay: 100ms;">
+          <article class="scroll-reveal home-approach-card" style="animation-delay: 100ms;">
+            <span class="home-approach-index" aria-hidden="true">02</span>
             <div class="service-icon" aria-hidden="true">
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
             </div>
@@ -84,7 +82,8 @@ export function renderHomePage(): HTMLElement {
             <p class="service-description">Підкажемо, які засоби використовуємо, та допоможемо обрати комфортний формат догляду.</p>
           </article>
 
-          <article class="card card-padded card-interactive scroll-reveal" style="animation-delay: 200ms;">
+          <article class="scroll-reveal home-approach-card" style="animation-delay: 200ms;">
+            <span class="home-approach-index" aria-hidden="true">03</span>
             <div class="service-icon" aria-hidden="true">
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
             </div>
@@ -95,69 +94,112 @@ export function renderHomePage(): HTMLElement {
       </div>
     </section>
 
+    <!-- ATMOSPHERE -->
+    <section class="home-atmosphere" aria-labelledby="home-atmosphere-title">
+      <div class="home-atmosphere-media">
+        <img
+          src="/images/hero-beauty.webp"
+          alt=""
+          loading="lazy"
+          width="1680"
+          height="945"
+        >
+      </div>
+      <div class="home-atmosphere-copy">
+        <span class="overline home-overline">BeautyStudio · простір тиші</span>
+        <h2 id="home-atmosphere-title">Тут можна <span class="display-italic">видихнути</span></h2>
+        <p>
+          Залиште щоденну метушню за дверима. Цей час — для спокою, турботи
+          про себе й відчуття власного ритму.
+        </p>
+        <a href="/about" class="home-atmosphere-link">
+          Відчути атмосферу студії
+          <span aria-hidden="true">${ICONS.arrowRight}</span>
+        </a>
+      </div>
+    </section>
+
     <!-- SIGNATURE RITUALS -->
-    <section class="section section-lg bg-dark" aria-labelledby="rituals-title">
+    <section class="section section-lg bg-primary home-rituals" aria-labelledby="rituals-title">
       <div class="container">
-        <header class="section-header section-header-dark">
+        <header class="section-header home-section-header">
           <span class="section-badge">Ритуали BeautyStudio</span>
-          <h2 id="rituals-title" class="section-title">Оберіть час<br><span class="display-italic">для себе</span></h2>
-          <p class="section-description">Догляд за обличчям і тілом, масаж або повне перезавантаження — знайдіть свій спосіб сповільнитися.</p>
+          <h2 id="rituals-title" class="section-title">Оберіть свій ритуал</h2>
+          <p class="section-description">
+            Кілька способів сповільнитися — оберіть той, що пасує саме вам.
+          </p>
         </header>
 
-        <!-- Simple responsive grid: 1 col mobile, 2 col tablet+, featured cards span full width -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" style="max-width: var(--container-max); margin-inline: auto;">
-          <article class="service-card card-interactive scroll-reveal-up service-card--featured service-card--has-image" style="background-image: linear-gradient(rgba(19, 18, 18, 0.5), rgba(19, 18, 18, 0.7)), url('/images/rituals/awakening.webp'); background-size: cover; background-position: center;">
-            <div class="service-icon" aria-hidden="true">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M2 12h20"></path><path d="M12 2v20"></path></svg>
-            </div>
-            <h3 class="service-title">«Пробудження» — догляд для обличчя</h3>
-            <p class="service-description">Делікатне очищення, зволоження та масаж обличчя — щоб освіжити шкіру й подарувати собі паузу.</p>
-            <div class="service-meta">
-              <span class="service-duration">${ICONS.clock} 120 хв</span>
-              <span class="service-price tabular-nums">від 3 900 ₴</span>
-            </div>
-          </article>
-
-          <article class="service-card card-interactive scroll-reveal-up service-card--has-image" style="animation-delay: 100ms; background-image: linear-gradient(rgba(19, 18, 18, 0.5), rgba(19, 18, 18, 0.7)), url('/images/rituals/breathing.webp'); background-size: cover; background-position: center;">
-            <div class="service-icon" aria-hidden="true">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-            </div>
-            <h3 class="service-title">«Глибоке дихання»</h3>
-            <p class="service-description">М'який масаж і обгортання з морськими водоростями для відчуття легкості та відпочинку.</p>
-            <div class="service-meta">
-              <span class="service-duration">${ICONS.clock} 150 хв</span>
-              <span class="service-price tabular-nums">від 3 400 ₴</span>
-            </div>
-          </article>
-
-          <article class="service-card card-interactive scroll-reveal-up service-card--has-image" style="animation-delay: 200ms; background-image: linear-gradient(rgba(19, 18, 18, 0.5), rgba(19, 18, 18, 0.7)), url('/images/rituals/glow.webp'); background-size: cover; background-position: center;">
-            <div class="service-icon" aria-hidden="true">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-            </div>
-            <h3 class="service-title">«Сяйво» — зволоження та комфорт</h3>
-            <p class="service-description">Зволожувальний догляд із маскою та сироваткою, підібраними відповідно до потреб шкіри.</p>
-            <div class="service-meta">
-              <span class="service-duration">${ICONS.clock} 90 хв</span>
-              <span class="service-price tabular-nums">від 4 800 ₴</span>
-            </div>
-          </article>
-
-          <article class="service-card card-interactive scroll-reveal-up service-card--featured service-card--has-image" style="animation-delay: 300ms; background-image: linear-gradient(rgba(19, 18, 18, 0.5), rgba(19, 18, 18, 0.7)), url('/images/rituals/silence.webp'); background-size: cover; background-position: center;">
-            <div class="service-icon" aria-hidden="true">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M12 6v6l4 2"></path></svg>
-            </div>
-            <h3 class="service-title">«Тиша» — ритуал повного спокою</h3>
-            <p class="service-description">Розслаблювальний масаж, теплі олії та спокійна музика — три години, присвячені тільки собі.</p>
-            <div class="service-meta">
-              <span class="service-duration">${ICONS.clock} 180 хв</span>
-              <span class="service-price tabular-nums">від 10 000 ₴</span>
-            </div>
-          </article>
+        <div class="home-rituals-grid">
+          ${[
+            {
+              category: 'Обличчя',
+              key: 'face',
+              title: '«Пробудження»',
+              description:
+                'Делікатне очищення, зволоження та масаж обличчя — щоб освіжити шкіру й подарувати собі паузу.',
+              duration: '120 хв',
+              price: 'від 3 900 ₴',
+              action: 'Догляд за обличчям',
+            },
+            {
+              category: 'Тіло',
+              key: 'body',
+              title: '«Глибоке дихання»',
+              description:
+                'М’який масаж і обгортання з морськими водоростями для відчуття легкості та відпочинку.',
+              duration: '150 хв',
+              price: 'від 3 400 ₴',
+              action: 'Догляд за тілом',
+            },
+            {
+              category: 'Обличчя',
+              key: 'face',
+              title: '«Сяйво»',
+              description:
+                'Зволожувальний догляд із маскою та сироваткою, підібраними відповідно до потреб шкіри.',
+              duration: '90 хв',
+              price: 'від 4 800 ₴',
+              action: 'Догляд за обличчям',
+            },
+            {
+              category: 'Масаж',
+              key: 'massage',
+              title: '«Тиша»',
+              description:
+                'Розслаблювальний масаж, теплі олії та спокійна музика — час, присвячений тільки собі.',
+              duration: '180 хв',
+              price: 'від 10 000 ₴',
+              action: 'Масаж та відновлення',
+            },
+          ]
+            .map(
+              (ritual, i) => `
+            <article class="home-ritual-card scroll-reveal" style="animation-delay: ${i * 80}ms;">
+              <span class="home-ritual-category">${ritual.category}</span>
+              <h3 class="home-ritual-title">${ritual.title}</h3>
+              <p class="home-ritual-description">${ritual.description}</p>
+              <dl class="home-ritual-meta">
+                <div>
+                  <dt>Тривалість</dt>
+                  <dd>${ritual.duration}</dd>
+                </div>
+                <div>
+                  <dt>Вартість</dt>
+                  <dd>${ritual.price}</dd>
+                </div>
+              </dl>
+              <a class="home-ritual-link" href="/services?category=${ritual.key}">
+                ${ritual.action}
+                <span aria-hidden="true">${ICONS.arrowRight}</span>
+              </a>
+            </article>
+          `
+            )
+            .join('')}
         </div>
 
-        <div style="text-align: center; margin-top: var(--space-12);">
-          <a href="/services" class="btn btn-secondary btn-on-dark btn-lg">Переглянути послуги</a>
-        </div>
+        <p class="home-rituals-note">Вартість орієнтовна — точну суму узгодимо перед записом.</p>
       </div>
     </section>
 
@@ -166,47 +208,64 @@ export function renderHomePage(): HTMLElement {
       <div class="container">
         <header class="section-header">
           <span class="section-badge">Наша команда</span>
-          <h2 id="masters-title" class="section-title">Знайомтеся<br><span class="display-italic">з майстрами</span></h2>
+          <h2 id="masters-title" class="section-title">Знайомтеся <span class="display-italic">з майстрами</span></h2>
           <p class="section-description">Люди, які люблять свою справу й допоможуть зробити ваш візит приємним від першої хвилини.</p>
         </header>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" style="max-width: var(--container-max); margin-inline: auto;">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 home-masters-grid" style="max-width: var(--container-max); margin-inline: auto;">
           ${[
             {
               name: 'Олена Волкова',
               role: 'Догляд за обличчям',
-              exp: '15 років досвіду',
-              photo: '/images/masters/placeholder.webp',
+              exp: '15 років',
+              category: 'face',
+              services: 'Послуги з догляду за обличчям',
+              photo: '/images/Professional Facial Care Specialist Portrait.png',
             },
             {
               name: 'Анастасія Козлова',
               role: 'Догляд за тілом',
-              exp: '9 років досвіду',
-              photo: '/images/masters/placeholder.webp',
+              exp: '9 років',
+              category: 'body',
+              services: 'Послуги з догляду за тілом',
+              photo: '/images/Анастасія Козлова — догляд за тілом.png',
             },
             {
               name: 'Дмитро Соколов',
               role: 'Масаж',
-              exp: '12 років досвіду',
-              photo: '/images/masters/placeholder.webp',
+              exp: '12 років',
+              category: 'massage',
+              services: 'Послуги масажу',
+              photo: '/images/Дмитро Соколов — Професійний масажист.png',
             },
             {
               name: 'Анна Козіна',
               role: 'Брови та естетика',
-              exp: '6 років досвіду',
-              photo: '/images/masters/placeholder.webp',
+              exp: '6 років',
+              category: 'face',
+              services: 'Послуги з оформлення брів',
+              photo: '/images/Professional Brow Studio Portrait.png',
             },
           ]
             .map(
               (master, i) => `
-            <article class="card scroll-reveal hover-lift" style="animation-delay: ${i * 100}ms;">
-              <div class="card-media">
-                <img src="${master.photo}" alt="${master.name}" loading="lazy" width="600" height="750" style="width:100%;height:100%;object-fit:cover;">
+            <article class="card home-master-card scroll-reveal" style="animation-delay: ${i * 100}ms;">
+              <div class="card-media home-master-media">
+                <img src="${master.photo}" alt="" loading="lazy" width="600" height="750">
               </div>
-              <div class="card-padded">
-                <h3 class="service-title">${master.name}</h3>
-                <p class="service-description text-muted" style="font-size: var(--text-body-sm); margin-bottom: var(--space-3);">${master.role}</p>
-                <div class="overline">${master.exp}</div>
+              <div class="card-padded home-master-content">
+                <h3 class="home-master-name">${master.name}</h3>
+                <p class="home-master-specialization">${master.role}</p>
+                <dl class="home-master-meta">
+                  <div>
+                    <dt>Досвід</dt>
+                    <dd>${master.exp}</dd>
+                  </div>
+                </dl>
+                <a class="home-master-link" href="/services?category=${master.category}">
+                  ${master.services}
+                  <span aria-hidden="true">${ICONS.arrowRight}</span>
+                </a>
               </div>
             </article>
           `
@@ -225,10 +284,10 @@ export function renderHomePage(): HTMLElement {
       <div class="container">
         <header class="section-header section-header-dark">
           <span class="section-badge">Враження гостей</span>
-          <h2 id="reviews-title" class="section-title">Моменти,<br><span class="display-italic">які залишаються</span></h2>
+        <h2 id="reviews-title" class="section-title">Моменти, <span class="display-italic">які залишаються</span></h2>
         </header>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6" style="max-width: var(--container-max); margin-inline: auto;">
+        <div class="home-reviews-grid" style="max-width: var(--container-max); margin-inline: auto;">
           ${[
             {
               text: 'Тут легко видихнути й нарешті побути наодинці з собою. Дуже уважний майстер і приємна атмосфера — саме те, чого мені бракувало.',
@@ -272,19 +331,16 @@ export function renderHomePage(): HTMLElement {
     <!-- CTA -->
     <section class="section section-lg bg-primary" aria-labelledby="cta-title">
       <div class="container" style="text-align: center; max-width: 48rem;">
-        <h2 id="cta-title" class="section-title">Почніть свій<br>        <span class="display-italic">час для себе</span></h2>
+        <h2 id="cta-title" class="section-title">Готові обрати свій догляд?</h2>
         <p class="section-description" style="margin-bottom: var(--space-10);">
-          Розкажіть, чого вам хочеться, а ми допоможемо обрати послугу та зручний час.
-          Жодних складних рішень — просто почніть із розмови.
+          Розкажіть, чого вам хочеться, — допоможемо підібрати послугу й зручний час.
         </p>
-        <div class="flex flex-wrap justify-center gap-4">
+        <div class="flex flex-wrap justify-center gap-4 home-final-actions">
           <a href="/contact#booking" class="btn btn-primary btn-lg">
-            Обрати свій ритуал
+            Записатися на візит
             <span class="btn-icon" aria-hidden="true">${ICONS.arrowRight}</span>
           </a>
-          <a href="tel:+380900000000" class="btn btn-secondary btn-lg">
-            ${ICONS.phone} +38 (090) 000-00-00
-          </a>
+          <a href="/services" class="btn btn-secondary btn-lg">Переглянути послуги</a>
         </div>
       </div>
     </section>

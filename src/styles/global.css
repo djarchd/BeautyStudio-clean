@@ -558,7 +558,7 @@ button {
   padding-block: calc(var(--space-section-y) * 0.6);
 }
 .section-lg {
-  padding-block: calc(var(--space-section-y) * 1.4);
+  padding-block: calc(var(--space-section-y) * 1.25);
 }
 
 /* ===== BACKGROUND VARIANTS ===== */

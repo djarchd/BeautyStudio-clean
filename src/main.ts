@@ -41,24 +41,19 @@ const FOOTER_LINKS = {
     { label: 'Тіло', href: '/services#body' },
     { label: 'Нігті', href: '/services#nails' },
   ],
-  Інформація: [
+  Студія: [
     { label: 'Про студію', href: '/about' },
     { label: 'Майстри', href: '/masters' },
-    { label: 'Блог', href: '/blog' },
+    { label: 'Подарункові сертифікати', href: '/gift-cards' },
     { label: 'FAQ', href: '/faq' },
   ],
-  Контакти: [
-    { label: 'Записатися', href: '/contact#booking' },
-    { label: 'Як доїхати', href: '/contact#location' },
-    { label: 'Подарункові сертифікати', href: '/gift-cards' },
-    { label: 'Вакансії', href: '/careers' },
-  ],
-  Правове: [
-    { label: 'Політика конфіденційності', href: '/privacy' },
-    { label: 'Умови використання', href: '/terms' },
-    { label: 'Cookie policy', href: '/cookies' },
-  ],
 };
+
+const FOOTER_LEGAL_LINKS = [
+  { label: 'Конфіденційність', href: '/privacy' },
+  { label: 'Умови використання', href: '/terms' },
+  { label: 'Cookie policy', href: '/cookies' },
+];
 
 const SOCIAL_LINKS = [
   { label: 'Instagram', href: 'https://instagram.com', icon: 'instagram' },
@@ -200,10 +195,31 @@ class Header {
 
   private toggleMobileMenu(): void {
     const mobileMenu = $('#mobile-menu');
-    const isOpen = mobileMenu?.classList.toggle('is-open') ?? false;
-    this.mobileMenuBtn?.setAttribute('aria-expanded', String(isOpen));
-    mobileMenu?.setAttribute('aria-hidden', String(!isOpen));
-    document.body.style.overflow = isOpen ? 'hidden' : '';
+    if (!mobileMenu) return;
+
+    if (mobileMenu.classList.contains('is-open')) {
+      mobileMenu.classList.remove('is-open');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      mobileMenu.setAttribute('inert', '');
+      this.mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+      if (this.mobileMenuBtn) {
+        this.mobileMenuBtn.setAttribute('aria-label', 'Відкрити меню');
+        this.mobileMenuBtn.innerHTML = renderIcon('menu');
+      }
+      document.body.style.overflow = '';
+      return;
+    }
+
+    mobileMenu.classList.add('is-open');
+    mobileMenu.setAttribute('aria-hidden', 'false');
+    mobileMenu.removeAttribute('inert');
+    this.mobileMenuBtn?.setAttribute('aria-expanded', 'true');
+    if (this.mobileMenuBtn) {
+      this.mobileMenuBtn.setAttribute('aria-label', 'Закрити меню');
+      this.mobileMenuBtn.innerHTML = renderIcon('close');
+    }
+    document.body.style.overflow = 'hidden';
+    mobileMenu.querySelector<HTMLButtonElement>('[data-mobile-menu-close]')?.focus();
   }
 
   private updateActiveLink(): void {
@@ -269,20 +285,31 @@ class Footer {
     `
     ).join('');
 
+    const legalLinks = FOOTER_LEGAL_LINKS.map(
+      link => `<a href="${link.href}" class="footer-legal-link">${link.label}</a>`
+    ).join('');
+
     return createElement(`
       <div class="container">
         <div class="footer-grid">
           <div class="footer-brand">
             <a href="/" class="logo" style="display:inline-block;margin-bottom:var(--space-4);">BeautyStudio</a>
             <p style="font-size:var(--text-body-sm);line-height:var(--leading-relaxed);color:var(--color-parchment-200);">
-              Доглядові ритуали, затишний простір і трохи більше часу для себе.
+              Турботливі ритуали та більше часу для себе.
             </p>
+            <a href="/contact#booking" class="btn btn-primary btn-on-dark btn-sm footer-booking">
+              Записатися на візит
+              <span class="btn-icon" aria-hidden="true">${renderIcon('arrowRight')}</span>
+            </a>
           </div>
           ${columns}
         </div>
 
         <div class="footer-bottom">
           <p class="footer-copyright">© ${new Date().getFullYear()} BeautyStudio. Усі права захищені.</p>
+          <nav class="footer-legal" aria-label="Правова інформація">
+            ${legalLinks}
+          </nav>
           <nav class="footer-social" aria-label="Соціальні мережі">
             ${socialLinks}
           </nav>
@@ -316,6 +343,23 @@ class MobileMenu {
   constructor() {
     this.element = $('#mobile-menu')!;
     this.render();
+    this.element.addEventListener('keydown', event => {
+      if (event.key !== 'Tab') return;
+
+      const focusable = this.element.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled])'
+      );
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    });
   }
 
   private render(): void {
@@ -326,6 +370,9 @@ class MobileMenu {
     ).join('');
 
     this.element.innerHTML = `
+      <button type="button" class="mobile-menu-close" aria-label="Закрити меню" data-mobile-menu-close>
+        ${renderIcon('close')}
+      </button>
       <nav class="flex-1" aria-label="Мобільна навігація">
         ${navLinks}
       </nav>
@@ -346,6 +393,10 @@ class MobileMenu {
       </div>
     `;
 
+    this.element.querySelector('[data-mobile-menu-close]')?.addEventListener('click', () => {
+      this.close();
+    });
+
     // Close on link click
     this.element.querySelectorAll('[data-nav-link]').forEach(link => {
       link.addEventListener('click', () => this.close());
@@ -353,10 +404,18 @@ class MobileMenu {
   }
 
   public close(): void {
+    const wasOpen = this.element.classList.contains('is-open');
     this.element.classList.remove('is-open');
     this.element.setAttribute('aria-hidden', 'true');
-    $('#header [data-mobile-menu-btn]')?.setAttribute('aria-expanded', 'false');
+    this.element.setAttribute('inert', '');
+    const menuButton = $('#header [data-mobile-menu-btn]') as HTMLButtonElement | null;
+    menuButton?.setAttribute('aria-expanded', 'false');
+    if (menuButton) {
+      menuButton.setAttribute('aria-label', 'Відкрити меню');
+      menuButton.innerHTML = renderIcon('menu');
+    }
     document.body.style.overflow = '';
+    if (wasOpen) menuButton?.focus();
   }
 }
 
@@ -667,6 +726,11 @@ async function loadPageModule(path: string): Promise<void> {
       case '/contact': {
         const mod = await import('./pages/contact');
         mod.initContactPage?.();
+        break;
+      }
+      case '/faq': {
+        const mod = await import('./pages/faq');
+        mod.initFaqPage?.();
         break;
       }
       case '/privacy':

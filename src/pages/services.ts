@@ -483,6 +483,10 @@ function bindBookButtons(): void {
 // ============================================================================
 
 export function renderServicesPage(): HTMLElement {
+  const requestedCategory =
+    new URLSearchParams(window.location.search).get('category') ?? window.location.hash.slice(1);
+  currentCategory = CATEGORIES.find(cat => cat.key === requestedCategory)?.key ?? 'face';
+
   const section = document.createElement('section');
   section.className = 'bg-primary services-page';
 

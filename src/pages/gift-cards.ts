@@ -37,7 +37,8 @@ const GIFT_CARD_OPTIONS: GiftCardOption[] = [
 ];
 
 function createGiftCardOption(option: GiftCardOption): string {
-  const amountKey = option.amount === 'На власний вибір' ? 'custom' : option.amount.replace(/\D/g, '');
+  const amountKey =
+    option.amount === 'На власний вибір' ? 'custom' : option.amount.replace(/\D/g, '');
 
   return `
     <article class="gift-option${option.featured ? ' gift-option-featured' : ''}">
