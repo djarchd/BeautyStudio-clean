@@ -70,7 +70,7 @@ const MASTERS: Master[] = [
     description:
       'Допомагає вибудувати зрозумілий догляд за шкірою — від першого знайомства до щоденних звичок. Уважно вислухає ваші побажання та підкаже, з чого почати.',
     experience: 15,
-    photo: '/images/masters/m1.webp',
+    photo: '/images/Professional Facial Care Specialist Portrait.png',
     popular: true,
     services: ['s1', 's2', 's3', 's4'],
   },
@@ -82,7 +82,7 @@ const MASTERS: Master[] = [
     description:
       'Працює з доглядом за тілом і апаратними процедурами. Допоможе зорієнтуватися в можливостях та підібрати комфортний формат візиту.',
     experience: 9,
-    photo: '/images/masters/m2.webp',
+    photo: '/images/Анастасія Козлова — догляд за тілом.png',
     popular: true,
     services: ['s5', 's6', 's7', 's8'],
   },
@@ -94,7 +94,7 @@ const MASTERS: Master[] = [
     description:
       'Поєднує класичні техніки масажу з м’якою роботою з напругою. Допоможе обрати ритм і зони уваги відповідно до ваших відчуттів.',
     experience: 12,
-    photo: '/images/masters/m3.webp',
+    photo: '/images/Дмитро Соколов — Професійний масажист.png',
     popular: false,
     services: ['s9', 's10', 's11', 's12'],
   },
@@ -106,7 +106,7 @@ const MASTERS: Master[] = [
     description:
       'Створює охайний манікюр і допомагає визначитися з формою та відтінком. У роботі цінує акуратність і комфорт.',
     experience: 8,
-    photo: '/images/masters/m4.webp',
+    photo: '/images/bbdc59fa-f402-4fe9-b48b-fde13732a207.webp',
     popular: true,
     services: ['s13', 's14', 's15', 's16'],
   },
@@ -118,7 +118,7 @@ const MASTERS: Master[] = [
     description:
       'Працює з естетичними процедурами для обличчя та допомагає підібрати догляд відповідно до стану й потреб шкіри.',
     experience: 18,
-    photo: '/images/masters/m5.webp',
+    photo: '/images/86fca0af-6c4d-44d5-9707-7cddcbbc0125.webp',
     popular: true,
     services: ['s1', 's17', 's18', 's19'],
   },
@@ -130,7 +130,7 @@ const MASTERS: Master[] = [
     description:
       'Проводить розслаблювальні масажі в уважному, спокійному ритмі. Допоможе зробити паузу, відпочити та побути наодинці зі своїми думками.',
     experience: 11,
-    photo: '/images/masters/m6.webp',
+    photo: '/images/8e8f5f89-d72a-45d3-a5bd-1150954f6ae7.webp',
     popular: false,
     services: ['s20', 's21', 's22'],
   },
@@ -142,7 +142,7 @@ const MASTERS: Master[] = [
     description:
       'Любить ритуали догляду за тілом і допоможе обрати процедуру для приємного перезавантаження. Пояснює кожен етап і дбає про ваш комфорт.',
     experience: 7,
-    photo: '/images/masters/m7.webp',
+    photo: '/images/2213741d-1c1c-4c78-ba8a-72251e3cc4e9.webp',
     popular: false,
     services: ['s5', 's23', 's24', 's25'],
   },
@@ -154,7 +154,7 @@ const MASTERS: Master[] = [
     description:
       'Підбирає форму брів з урахуванням ваших рис і побажань. Пояснить варіанти оформлення, щоб результат виглядав природно саме для вас.',
     experience: 6,
-    photo: '/images/masters/m8.webp',
+    photo: '/images/Professional Brow Studio Portrait.png',
     popular: true,
     services: ['s26', 's27', 's28'],
   },
